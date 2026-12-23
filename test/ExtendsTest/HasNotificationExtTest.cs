@@ -198,5 +198,89 @@ namespace BitHelp.Core.Validation.Test.ExtendsTest
             single.AddErrorNotification(x => x.Bool, message.StackTrace);
             Assert.False(single.HasFatalNotification(x => x.Bool));
         }
+
+        [Fact]
+        public void Check_has_unauthenticated()
+        {
+            SingleValues single = new();
+            string message = "Message text";
+
+            _notification.Clear();
+            _notification.AddUnauthenticated<SingleValues>(x => x.Bool, message);
+            Assert.True(_notification.HasUnauthenticatedNotification(single, x => x.Bool));
+            Assert.False(_notification.HasUnauthorizedNotification(single, x => x.Bool));
+            Assert.False(_notification.HasUnauthenticatedNotification(single, x => x.String));
+
+            single.Notifications.Clear();
+            single.Notifications.AddUnauthenticated<SingleValues>(x => x.Bool, message);
+            Assert.True(single.HasUnauthenticatedNotification(x => x.Bool));
+
+            single.Notifications.Clear();
+            single.AddErrorNotification(x => x.Bool, message);
+            Assert.False(single.HasUnauthenticatedNotification(x => x.Bool));
+        }
+
+        [Fact]
+        public void Check_has_forbidden()
+        {
+            SingleValues single = new();
+            string message = "Message text";
+
+            _notification.Clear();
+            _notification.AddForbidden<SingleValues>(x => x.Bool, message);
+            Assert.True(_notification.HasForbiddenNotification(single, x => x.Bool));
+            Assert.False(_notification.HasUnauthenticatedNotification(single, x => x.Bool));
+            Assert.False(_notification.HasForbiddenNotification(single, x => x.String));
+
+            single.Notifications.Clear();
+            single.Notifications.AddForbidden<SingleValues>(x => x.Bool, message);
+            Assert.True(single.HasForbiddenNotification(x => x.Bool));
+
+            single.Notifications.Clear();
+            single.AddErrorNotification(x => x.Bool, message);
+            Assert.False(single.HasForbiddenNotification(x => x.Bool));
+        }
+
+        [Fact]
+        public void Check_has_empty()
+        {
+            SingleValues single = new();
+            string message = "Message text";
+
+            _notification.Clear();
+            _notification.AddEmpty<SingleValues>(x => x.Bool, message);
+            Assert.True(_notification.HasEmptyNotification(single, x => x.Bool));
+            Assert.False(_notification.HasEmptyNotification(single, x => x.String));
+
+            single.Notifications.Clear();
+            single.Notifications.AddEmpty<SingleValues>(x => x.Bool, message);
+            Assert.True(single.HasEmptyNotification(x => x.Bool));
+
+            single.Notifications.Clear();
+            single.AddErrorNotification(x => x.Bool, message);
+            Assert.False(single.HasEmptyNotification(x => x.Bool));
+        }
+
+        [Fact]
+        public void Check_is_valid_with_new_types()
+        {
+            SingleValues single = new();
+            string message = "Message text";
+
+            _notification.Clear();
+            _notification.AddEmpty<SingleValues>(x => x.Bool, message);
+            Assert.True(_notification.IsValid());
+            Assert.True(_notification.IsValid(single, x => x.Bool));
+
+            _notification.Clear();
+            _notification.AddUnauthenticated<SingleValues>(x => x.Bool, message);
+            Assert.False(_notification.IsValid());
+            Assert.False(_notification.IsValid(single, x => x.Bool));
+
+            _notification.Clear();
+            _notification.AddForbidden<SingleValues>(x => x.Bool, message);
+            Assert.False(_notification.IsValid());
+            Assert.False(_notification.IsValid(single, x => x.Bool));
+        }
     }
 }

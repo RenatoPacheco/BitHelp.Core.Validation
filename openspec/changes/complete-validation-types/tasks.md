@@ -7,9 +7,9 @@
 
 ## 2. ValidationNotification API
 
-- [ ] 2.1 Add `AddUnauthenticated`, `AddForbidden` and `AddEmpty` (three overloads each) in `src/ValidationNotification.cs`
-- [ ] 2.2 Add `HasUnauthenticatedNotification`, `HasForbiddenNotification` and `HasEmptyNotification` (both source kinds) in `src/Extends/HasNotificationExt.cs`
-- [ ] 2.3 Add tests in `test/ValidationNotificationTest/` and `test/ExtendsTest/` following the existing `AddUnauthorizedTest` and Has-notification tests, including `IsValid` with `Empty`
+- [x] 2.1 Add `AddUnauthenticated`, `AddForbidden` and `AddEmpty` (three overloads each) in `src/ValidationNotification.cs`
+- [x] 2.2 Add `HasUnauthenticatedNotification`, `HasForbiddenNotification` and `HasEmptyNotification` (both source kinds) in `src/Extends/HasNotificationExt.cs`
+- [x] 2.3 Add tests in `test/ValidationNotificationTest/` and `test/ExtendsTest/` following the existing `AddUnauthorizedTest` and Has-notification tests, including `IsValid` with `Empty`
 
 ## 3. Coverage of the branch features
 

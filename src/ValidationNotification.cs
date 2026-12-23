@@ -145,6 +145,48 @@ namespace BitHelp.Core.Validation {
 
         #endregion
 
+        #region AddUnauthenticated
+
+        public void AddUnauthenticated(
+           string message, string reference = null, Exception exception = null) {
+            Messages.Add(new ValidationMessage(message, reference, ValidationType.Unauthenticated) { Exception = exception });
+        }
+
+        public void AddUnauthenticated<T>(
+            Expression<Func<T, object>> expression,
+            string message = null, string reference = null, Exception exception = null) {
+            Add(expression, message, reference, ValidationType.Unauthenticated, exception);
+        }
+
+        public void AddUnauthenticated<T, P>(
+            Expression<Func<T, P>> expression,
+            string message = null, string reference = null, Exception exception = null) {
+            Add(expression, message, reference, ValidationType.Unauthenticated, exception);
+        }
+
+        #endregion
+
+        #region AddForbidden
+
+        public void AddForbidden(
+           string message, string reference = null, Exception exception = null) {
+            Messages.Add(new ValidationMessage(message, reference, ValidationType.Forbidden) { Exception = exception });
+        }
+
+        public void AddForbidden<T>(
+            Expression<Func<T, object>> expression,
+            string message = null, string reference = null, Exception exception = null) {
+            Add(expression, message, reference, ValidationType.Forbidden, exception);
+        }
+
+        public void AddForbidden<T, P>(
+            Expression<Func<T, P>> expression,
+            string message = null, string reference = null, Exception exception = null) {
+            Add(expression, message, reference, ValidationType.Forbidden, exception);
+        }
+
+        #endregion
+
         #region AddNotFound
 
         public void AddNotFound(
@@ -225,6 +267,27 @@ namespace BitHelp.Core.Validation {
             Expression<Func<T, P>> expression, string message = null,
             string reference = null) {
             Add(expression, message, reference, ValidationType.Info);
+        }
+
+        #endregion
+
+        #region AddEmpty
+
+        public void AddEmpty(
+           string message, string reference = null) {
+            Messages.Add(new ValidationMessage(message, reference, ValidationType.Empty));
+        }
+
+        public void AddEmpty<T>(
+            Expression<Func<T, object>> expression, string message = null,
+            string reference = null) {
+            Add(expression, message, reference, ValidationType.Empty);
+        }
+
+        public void AddEmpty<T, P>(
+            Expression<Func<T, P>> expression, string message = null,
+            string reference = null) {
+            Add(expression, message, reference, ValidationType.Empty);
         }
 
         #endregion

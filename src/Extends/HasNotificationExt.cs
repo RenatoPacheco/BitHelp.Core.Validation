@@ -141,6 +141,57 @@ namespace BitHelp.Core.Validation.Extends
                 && x.Reference == reference);
         }
 
+        public static bool HasUnauthenticatedNotification<T, P>(
+            this T source, Expression<Func<T, P>> expression)
+            where T : ISelfValidation
+        {
+            string reference = source.GetStructureToValidate(expression).Reference;
+            return source.Notifications.Messages.Any(x => x.Type == ValidationType.Unauthenticated
+                && x.Reference == reference);
+        }
+
+        public static bool HasUnauthenticatedNotification<T, P>(
+            this ValidationNotification source, T data, Expression<Func<T, P>> expression)
+        {
+            string reference = data.GetStructureToValidate(expression).Reference;
+            return source.Messages.Any(x => x.Type == ValidationType.Unauthenticated
+                && x.Reference == reference);
+        }
+
+        public static bool HasForbiddenNotification<T, P>(
+            this T source, Expression<Func<T, P>> expression)
+            where T : ISelfValidation
+        {
+            string reference = source.GetStructureToValidate(expression).Reference;
+            return source.Notifications.Messages.Any(x => x.Type == ValidationType.Forbidden
+                && x.Reference == reference);
+        }
+
+        public static bool HasForbiddenNotification<T, P>(
+            this ValidationNotification source, T data, Expression<Func<T, P>> expression)
+        {
+            string reference = data.GetStructureToValidate(expression).Reference;
+            return source.Messages.Any(x => x.Type == ValidationType.Forbidden
+                && x.Reference == reference);
+        }
+
+        public static bool HasEmptyNotification<T, P>(
+            this T source, Expression<Func<T, P>> expression)
+            where T : ISelfValidation
+        {
+            string reference = source.GetStructureToValidate(expression).Reference;
+            return source.Notifications.Messages.Any(x => x.Type == ValidationType.Empty
+                && x.Reference == reference);
+        }
+
+        public static bool HasEmptyNotification<T, P>(
+            this ValidationNotification source, T data, Expression<Func<T, P>> expression)
+        {
+            string reference = data.GetStructureToValidate(expression).Reference;
+            return source.Messages.Any(x => x.Type == ValidationType.Empty
+                && x.Reference == reference);
+        }
+
         #endregion
     }
 }
