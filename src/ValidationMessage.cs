@@ -15,7 +15,6 @@ namespace BitHelp.Core.Validation {
             string message, string reference = null,
             ValidationType type = ValidationType.Error)
             : this() {
-            Code = ToCode(type);
             Message = message;
             Reference = reference;
             Type = type;
@@ -24,7 +23,6 @@ namespace BitHelp.Core.Validation {
         public ValidationMessage(
             string message, ValidationType type)
             : this() {
-            Code = ToCode(type);
             Message = message;
             Type = type;
         }
@@ -33,7 +31,6 @@ namespace BitHelp.Core.Validation {
             Exception exception, string reference = null,
             ValidationType type = ValidationType.Fatal)
             : this() {
-            Code = ToCode(type);
             Message = exception?.Message ?? exception?.StackTrace ?? "Exception";
             Exception = exception;
             Reference = reference;
@@ -56,7 +53,11 @@ namespace BitHelp.Core.Validation {
 
         public DateTime Date { get; set; }
 
-        public ValidationCode Code { get; set; }
+        private ValidationCode? _code;
+        public ValidationCode Code {
+            get => _code ?? ToCode(Type);
+            set => _code = value;
+        }
 
         public override string ToString() {
             return Message;
@@ -67,10 +68,20 @@ namespace BitHelp.Core.Validation {
         }
 
         public static bool IsTypeError(ValidationType type) {
-            return (int)type <= (int)ValidationType.NotFound;
+            switch (type) {
+                case ValidationType.Fatal:
+                case ValidationType.Error:
+                case ValidationType.Unauthorized:
+                case ValidationType.Unauthenticated:
+                case ValidationType.Forbidden:
+                case ValidationType.NotFound:
+                    return true;
+                default:
+                    return false;
+            }
         }
 
-        private ValidationCode ToCode(ValidationType type) {
+        private static ValidationCode ToCode(ValidationType type) {
             switch (type) {
                 case ValidationType.Fatal:
                     return ValidationCode.InternalServerError;

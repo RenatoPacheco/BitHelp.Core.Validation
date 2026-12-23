@@ -2,44 +2,44 @@
 
     public enum ValidationType {
         /// <summary>
-        /// Represents a validation error.
+        /// An unexpected failure, usually caused by an exception.
         /// </summary>
-        Fatal,
+        Fatal = 0,
         /// <summary>
-        /// Represents a validation error.
+        /// A general validation error.
         /// </summary>
-        Error,
+        Error = 1,
         /// <summary>
-        /// Represents a validation error.
+        /// The caller is identified but is not allowed to perform the operation.
         /// </summary>
-        Unauthorized,
+        Unauthorized = 2,
         /// <summary>
-        /// Represents a validation error.
+        /// The requested resource was not found.
         /// </summary>
-        Unauthenticated,
+        NotFound = 3,
         /// <summary>
-        /// Represents a validation error.
+        /// A warning that does not make the data invalid.
         /// </summary>
-        Forbidden,
+        Alert = 4,
         /// <summary>
-        /// Represents a validation error.
+        /// The operation completed successfully.
         /// </summary>
-        NotFound,
+        Success = 5,
         /// <summary>
-        /// Represents a validation information message.
+        /// A neutral informational message.
         /// </summary>
-        Alert,
+        Info = 6,
         /// <summary>
-        /// Represents a validation information message.
+        /// The caller could not be identified, for example missing or invalid credentials.
         /// </summary>
-        Success,
+        Unauthenticated = 7,
         /// <summary>
-        /// Represents a validation information message.
+        /// The caller is identified, but access to the resource is forbidden.
         /// </summary>
-        Info,
+        Forbidden = 8,
         /// <summary>
-        /// Represents a validation information message.
+        /// The operation succeeded but there is no content to return.
         /// </summary>
-        Empty
+        Empty = 9
     }
 }
