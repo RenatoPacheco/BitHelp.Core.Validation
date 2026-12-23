@@ -2,6 +2,7 @@
 using BitHelp.Core.Validation.Extends;
 using Xunit;
 using System.Collections;
+using System.Linq;
 
 namespace BitHelp.Core.Validation.Test.ExtendsTest
 {
@@ -17,6 +18,8 @@ namespace BitHelp.Core.Validation.Test.ExtendsTest
         [InlineData(new object[] { 2, "2", true }, null)]
         [InlineData(new object[] { 2, "2", true, null }, null)]
         [InlineData(new object[] { null, null, true, 2, "text" }, null)]
+        [InlineData(new object[] { 2 }, null)]
+        [InlineData(new object[] { null }, null)]
         public void Check_singleton_items_is_valid(IEnumerable input, object any)
         {
             ArrayValues array = new()
@@ -48,6 +51,7 @@ namespace BitHelp.Core.Validation.Test.ExtendsTest
         [InlineData(new object[] { 2, "text", "text" }, null)]
         [InlineData(new object[] { 2, 2, "text" }, null)]
         [InlineData(new object[] { null, null, 2, 2, "text" }, null)]
+        [InlineData(new object[] { 2, null, 2 }, null)]
         public void Check_singleton_items_is_invalid(IEnumerable input, object any)
         {
             ArrayValues array = new()
@@ -72,6 +76,19 @@ namespace BitHelp.Core.Validation.Test.ExtendsTest
             Assert.False(array.IsValid());
 
             Assert.Null(any);
+        }
+
+        [Fact]
+        public void Check_enumerable_that_is_not_a_list_is_valid()
+        {
+            ArrayValues array = new()
+            {
+                Value = Enumerable.Repeat(1, 3).Select(x => x)
+            };
+
+            _notification.Clear();
+            _notification.SingletonItemsIsValid(array, x => x.Value);
+            Assert.True(_notification.IsValid());
         }
     }
 }

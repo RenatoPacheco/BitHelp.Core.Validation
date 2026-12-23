@@ -1,4 +1,5 @@
 ﻿using Xunit;
+using System.Linq;
 using System;
 using BitHelp.Core.Validation.Extends;
 using BitHelp.Core.Validation.Test.Resources;
@@ -166,6 +167,55 @@ namespace BitHelp.Core.Validation.Test.ExtendsTest
             single.Notifications.Clear();
             single.RequiredIsValid(single.Object);
             Assert.False(single.IsValid());
+        }
+
+        [Theory]
+        [InlineData(null, ValidationType.Error)]
+        [InlineData("Object", ValidationType.Error)]
+        [InlineData("OBJECT", ValidationType.Error)]
+        [InlineData("Object", ValidationType.Fatal)]
+        public void Check_existing_error_on_same_reference_is_not_duplicated(string reference, ValidationType type)
+        {
+            SingleValues single = new() { Object = null };
+
+            _notification.Clear();
+            _notification.Add(new ValidationMessage("Existing", reference, type));
+            _notification.RequiredIsValid(single, x => x.Object);
+
+            if (reference is null)
+            {
+                Assert.Equal(2, _notification.Messages.Count);
+            }
+            else
+            {
+                Assert.Single(_notification.Messages);
+            }
+        }
+
+        [Fact]
+        public void Check_existing_error_without_reference_blocks_value_without_reference()
+        {
+            _notification.Clear();
+            _notification.Add(new ValidationMessage("Existing", (string)null));
+            _notification.RequiredIsValid((object)null);
+
+            Assert.Single(_notification.Messages);
+        }
+
+        [Theory]
+        [InlineData("Object", ValidationType.Info)]
+        [InlineData("Object", ValidationType.Alert)]
+        [InlineData("Other", ValidationType.Error)]
+        public void Check_existing_message_not_blocking_still_registers_error(string reference, ValidationType type)
+        {
+            SingleValues single = new() { Object = null };
+
+            _notification.Clear();
+            _notification.Add(new ValidationMessage("Existing", reference, type));
+            _notification.RequiredIsValid(single, x => x.Object);
+
+            Assert.Equal(2, _notification.Messages.Count);
+            Assert.Equal(nameof(SingleValues.Object), _notification.Messages.Last().Reference);
         }
     }
 }
