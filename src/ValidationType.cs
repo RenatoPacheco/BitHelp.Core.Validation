@@ -2,32 +2,44 @@
 
     public enum ValidationType {
         /// <summary>
-        /// Is a type error
+        /// An unexpected failure, usually caused by an exception.
         /// </summary>
-        Fatal,
+        Fatal = 0,
         /// <summary>
-        /// Is a type error
+        /// A general validation error.
         /// </summary>
-        Error,
+        Error = 1,
         /// <summary>
-        /// Is a type error
+        /// The caller is identified but is not allowed to perform the operation.
         /// </summary>
-        Unauthorized,
+        Unauthorized = 2,
         /// <summary>
-        /// Is a type error
+        /// The requested resource was not found.
         /// </summary>
-        NotFound,
+        NotFound = 3,
         /// <summary>
-        /// Is a type info
+        /// A warning that does not make the data invalid.
         /// </summary>
-        Alert,
+        Alert = 4,
         /// <summary>
-        /// Is a type info
+        /// The operation completed successfully.
         /// </summary>
-        Success,
+        Success = 5,
         /// <summary>
-        /// Is a type info
+        /// A neutral informational message.
         /// </summary>
-        Info
+        Info = 6,
+        /// <summary>
+        /// The caller could not be identified, for example missing or invalid credentials.
+        /// </summary>
+        Unauthenticated = 7,
+        /// <summary>
+        /// The caller is identified, but access to the resource is forbidden.
+        /// </summary>
+        Forbidden = 8,
+        /// <summary>
+        /// The operation succeeded but there is no content to return.
+        /// </summary>
+        Empty = 9
     }
 }

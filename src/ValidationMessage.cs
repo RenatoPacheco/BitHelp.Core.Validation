@@ -53,6 +53,12 @@ namespace BitHelp.Core.Validation {
 
         public DateTime Date { get; set; }
 
+        private ValidationCode? _code;
+        public ValidationCode Code {
+            get => _code ?? ToCode(Type);
+            set => _code = value;
+        }
+
         public override string ToString() {
             return Message;
         }
@@ -62,7 +68,44 @@ namespace BitHelp.Core.Validation {
         }
 
         public static bool IsTypeError(ValidationType type) {
-            return (int)type <= (int)ValidationType.NotFound;
+            switch (type) {
+                case ValidationType.Fatal:
+                case ValidationType.Error:
+                case ValidationType.Unauthorized:
+                case ValidationType.Unauthenticated:
+                case ValidationType.Forbidden:
+                case ValidationType.NotFound:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+        private static ValidationCode ToCode(ValidationType type) {
+            switch (type) {
+                case ValidationType.Fatal:
+                    return ValidationCode.InternalServerError;
+                case ValidationType.Error:
+                    return ValidationCode.BadRequest;
+                case ValidationType.Unauthorized:
+                    return ValidationCode.Unauthorized;
+                case ValidationType.Unauthenticated:
+                    return ValidationCode.Unauthorized;
+                case ValidationType.Forbidden:
+                    return ValidationCode.Forbidden;
+                case ValidationType.NotFound:
+                    return ValidationCode.NotFound;
+                case ValidationType.Alert:
+                    return ValidationCode.Accepted;
+                case ValidationType.Success:
+                    return ValidationCode.OK;
+                case ValidationType.Info:
+                    return ValidationCode.OK;
+                case ValidationType.Empty:
+                    return ValidationCode.NoContent;
+                default:
+                    return ValidationCode.None;
+            }
         }
 
         #region operator

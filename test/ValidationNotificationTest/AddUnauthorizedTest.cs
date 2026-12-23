@@ -11,12 +11,12 @@ namespace BitHelp.Core.Validation.Test.ValidationNotificationTest
     {
         private readonly ValidationNotification _notification = new();
 
-        private string GetReference<T>(Expression<Func<T, object>> expression)
+        private static string GetReference<T>(Expression<Func<T, object>> expression)
         {
             return expression.PropertyPath();
         }
 
-        private string GetDisplay<T>(Expression<Func<T, object>> expression)
+        private static string GetDisplay<T>(Expression<Func<T, object>> expression)
         {
             return expression.PropertyDisplay();
         }
@@ -39,11 +39,11 @@ namespace BitHelp.Core.Validation.Test.ValidationNotificationTest
         public void Check_expression_set_message()
         {
             _notification.Clear();
-            _notification.AddUnauthorized<SingleValues>(x => x.BoolNull, message: "Message here");
+            _notification.AddUnauthorized<SingleValues>(x => x.BoolNull, message: "Unauthorized access.");
 
             ValidationMessage result = _notification.Messages.First();
 
-            Assert.Equal("Message here", result.Message);
+            Assert.Equal("Unauthorized access.", result.Message);
             Assert.Equal(ValidationType.Unauthorized, result.Type);
         }
 

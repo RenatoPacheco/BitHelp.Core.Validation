@@ -61,6 +61,33 @@ namespace BitHelp.Core.Validation.Extends
                 expression, message, reference);
         }
 
+        public static void AddUnauthenticatedNotification<T, P>(
+            this T source, Expression<Func<T, P>> expression,
+            string message = null, string reference = null, Exception exception = null)
+            where T : ISelfValidation
+        {
+            source.Notifications.AddUnauthenticated(
+                expression, message, reference, exception);
+        }
+
+        public static void AddForbiddenNotification<T, P>(
+            this T source, Expression<Func<T, P>> expression,
+            string message = null, string reference = null, Exception exception = null)
+            where T : ISelfValidation
+        {
+            source.Notifications.AddForbidden(
+                expression, message, reference, exception);
+        }
+
+        public static void AddEmptyNotification<T, P>(
+            this T source, Expression<Func<T, P>> expression,
+            string message = null, string reference = null)
+            where T : ISelfValidation
+        {
+            source.Notifications.AddEmpty(
+                expression, message, reference);
+        }
+
         #endregion
     }
 }
