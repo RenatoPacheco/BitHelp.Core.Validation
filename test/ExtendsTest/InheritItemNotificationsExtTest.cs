@@ -515,5 +515,43 @@ namespace BitHelp.Core.Validation.Test.ExtendsTest {
         }
 
         #endregion
+
+        #region Direct calls - Null handling
+
+        [Fact]
+        public void InheritItemNotifications_Direct_Call_Should_Ignore_Null_Child() {
+            var parent = new ParentModel { Name = "Parent Name", Child = null };
+
+            parent.InheritItemNotifications(x => x.Child);
+
+            Assert.Empty(parent.Notifications.Messages);
+        }
+
+        [Fact]
+        public void InheritItemsNotifications_Direct_Call_Should_Ignore_Null_Collection() {
+            var parent = new ParentModel { Name = "Parent Name", Children = null };
+
+            parent.InheritItemsNotifications(x => x.Children);
+
+            Assert.Empty(parent.Notifications.Messages);
+        }
+
+        [Fact]
+        public void InheritItemsNotifications_Direct_Call_Should_Ignore_Null_Items_And_Keep_Index() {
+            var parent = new ParentModel {
+                Name = "Parent Name",
+                Children = new List<ChildModel> {
+                    null,
+                    new ChildModel { Email = "invalid-email", Age = 10 }
+                }
+            };
+
+            parent.InheritItemsNotifications(x => x.Children);
+
+            Assert.Contains(parent.Notifications.Messages, m => m.Reference == "Children[1].Email");
+            Assert.DoesNotContain(parent.Notifications.Messages, m => m.Reference.StartsWith("Children[0]"));
+        }
+
+        #endregion
     }
 }

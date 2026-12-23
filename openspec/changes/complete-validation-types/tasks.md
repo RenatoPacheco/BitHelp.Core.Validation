@@ -13,7 +13,7 @@
 
 ## 3. Coverage of the branch features
 
-- [ ] 3.1 Add tests for `InheritItemNotifications`/`InheritItemsNotifications` with null child, null collection and collection with null items
+- [x] 3.1 Add tests for `InheritItemNotifications`/`InheritItemsNotifications` with null child, null collection and collection with null items
 
 ## 4. Release and cleanup
 
