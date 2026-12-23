@@ -11,12 +11,12 @@ namespace BitHelp.Core.Validation.Test.ValidationNotificationTest
     {
         private readonly ValidationNotification _notification = new();
 
-        private string GetReference<T>(Expression<Func<T, object>> expression)
+        private static string GetReference<T>(Expression<Func<T, object>> expression)
         {
             return expression.PropertyPath();
         }
 
-        private string GetDisplay<T>(Expression<Func<T, object>> expression)
+        private static string GetDisplay<T>(Expression<Func<T, object>> expression)
         {
             return expression.PropertyDisplay();
         }
@@ -98,6 +98,30 @@ namespace BitHelp.Core.Validation.Test.ValidationNotificationTest
             Assert.Equal("reference", result.Reference);
             Assert.Equal("Message here", result.Message);
             Assert.Equal(ValidationType.Empty, result.Type);
+        }
+
+        [Fact]
+        public void Check_code()
+        {
+            _notification.Clear();
+            _notification.AddEmpty("Message here");
+            _notification.AddEmpty<SingleValues>(x => x.BoolNull);
+            _notification.AddEmpty<SingleValues, bool?>(x => x.BoolNull);
+
+            Assert.All(_notification.Messages, x => Assert.Equal(ValidationCode.NoContent, x.Code));
+        }
+
+        [Fact]
+        public void Check_expression_default_message_is_valid()
+        {
+            _notification.Clear();
+            _notification.AddEmpty<SingleValues>(x => x.BoolNull);
+
+            string display = GetDisplay<SingleValues>(x => x.BoolNull);
+            string message = string.Format(BitHelp.Core.Validation.Resources.Resource.XValid, display);
+
+            Assert.Equal(message, _notification.Messages.First().Message);
+            Assert.True(_notification.IsValid());
         }
     }
 }

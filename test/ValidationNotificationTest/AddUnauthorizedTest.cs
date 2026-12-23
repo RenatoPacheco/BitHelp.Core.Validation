@@ -11,12 +11,12 @@ namespace BitHelp.Core.Validation.Test.ValidationNotificationTest
     {
         private readonly ValidationNotification _notification = new();
 
-        private string GetReference<T>(Expression<Func<T, object>> expression)
+        private static string GetReference<T>(Expression<Func<T, object>> expression)
         {
             return expression.PropertyPath();
         }
 
-        private string GetDisplay<T>(Expression<Func<T, object>> expression)
+        private static string GetDisplay<T>(Expression<Func<T, object>> expression)
         {
             return expression.PropertyDisplay();
         }

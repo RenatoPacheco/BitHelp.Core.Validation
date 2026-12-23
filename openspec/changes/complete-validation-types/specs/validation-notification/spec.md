@@ -25,3 +25,10 @@
 #### Scenario: Different reference
 - **WHEN** an Empty message exists for `x => x.Name`
 - **THEN** `HasEmptyNotification(x => x.Email)` returns false
+
+### Requirement: Add notification extensions for the new types
+`AddNotificationExt` SHALL provide `AddUnauthenticatedNotification`, `AddForbiddenNotification` and `AddEmptyNotification` for `ISelfValidation` sources, delegating to the corresponding `ValidationNotification.Add*` method of `Notifications`.
+
+#### Scenario: Add through the source object
+- **WHEN** `AddForbiddenNotification(x => x.Name, "No access")` is called on an `ISelfValidation` object
+- **THEN** its `Notifications` contains one `Forbidden` message with `Code == ValidationCode.Forbidden`

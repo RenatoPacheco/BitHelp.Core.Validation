@@ -11,12 +11,12 @@ namespace BitHelp.Core.Validation.Test.ValidationNotificationTest
     {
         private readonly ValidationNotification _notification = new();
 
-        private string GetReference<T>(Expression<Func<T, object>> expression)
+        private static string GetReference<T>(Expression<Func<T, object>> expression)
         {
             return expression.PropertyPath();
         }
 
-        private string GetDisplay<T>(Expression<Func<T, object>> expression)
+        private static string GetDisplay<T>(Expression<Func<T, object>> expression)
         {
             return expression.PropertyDisplay();
         }
@@ -111,6 +111,30 @@ namespace BitHelp.Core.Validation.Test.ValidationNotificationTest
             Assert.Equal("Message here", result.Message);
             Assert.Equal("Forbidden here", result.Exception.Message);
             Assert.Equal(ValidationType.Forbidden, result.Type);
+        }
+
+        [Fact]
+        public void Check_code()
+        {
+            _notification.Clear();
+            _notification.AddForbidden("Message here");
+            _notification.AddForbidden<SingleValues>(x => x.BoolNull);
+            _notification.AddForbidden<SingleValues, bool?>(x => x.BoolNull);
+
+            Assert.All(_notification.Messages, x => Assert.Equal(ValidationCode.Forbidden, x.Code));
+        }
+
+        [Fact]
+        public void Check_expression_default_message_is_not_valid()
+        {
+            _notification.Clear();
+            _notification.AddForbidden<SingleValues>(x => x.BoolNull);
+
+            string display = GetDisplay<SingleValues>(x => x.BoolNull);
+            string message = string.Format(BitHelp.Core.Validation.Resources.Resource.XNotValid, display);
+
+            Assert.Equal(message, _notification.Messages.First().Message);
+            Assert.False(_notification.IsValid());
         }
     }
 }

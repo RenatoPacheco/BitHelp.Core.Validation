@@ -29,3 +29,7 @@
 - Exhaustive `switch` in consumers sees new enum members -> documented in release notes.
 - A getter with fallback means `Code` can no longer be serialized as `None` for old data; it is derived instead. Equality/`Clone` code must be checked so they copy the explicit code, not the derived one.
 - `Unauthenticated` and `Unauthorized` sharing 401 is ambiguous for consumers who want to tell them apart; they must use `Type`.
+
+## SonarCloud analysis (added scope)
+
+The 1.1.0 release must be analyzed by SonarCloud before it is finalized, so the `analyze` job in `.github/workflows/integration-tests.yml` must run reliably. Only essential fixes are in scope: installing the .NET 7 SDK in the job, running the tests against the Release build (`--no-build`), and reading the token from the environment. Sonar exclusions, action upgrades and fork-PR conditions are out of scope.
