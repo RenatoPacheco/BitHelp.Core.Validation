@@ -19,8 +19,8 @@ namespace BitHelp.Core.Validation.Extends {
         /// <param name="source">The parent object.</param>
         /// <param name="expression">Expression to access the child property.</param>
         public static void InheritItemNotifications<T, P>(this T source, Expression<Func<T, P>> expression)
-            where T : ISelfValidation
-            where P : ISelfValidation {
+            where T : class, ISelfValidation
+            where P : class, ISelfValidation {
 
             if (source == null)
                 throw new ArgumentNullException(nameof(source));
@@ -46,8 +46,8 @@ namespace BitHelp.Core.Validation.Extends {
         /// <param name="source">The parent object.</param>
         /// <param name="expression">Expression to access the collection property.</param>
         public static void InheritItemsNotifications<T, P>(this T source, Expression<Func<T, P>> expression)
-            where T : ISelfValidation
-            where P : IEnumerable<ISelfValidation> {
+            where T : class, ISelfValidation
+            where P : class, IEnumerable<ISelfValidation> {
 
             if (source == null)
                 throw new ArgumentNullException(nameof(source));
