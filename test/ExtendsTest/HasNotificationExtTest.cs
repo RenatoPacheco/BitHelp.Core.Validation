@@ -232,6 +232,10 @@ namespace BitHelp.Core.Validation.Test.ExtendsTest
             Assert.False(_notification.HasUnauthenticatedNotification(single, x => x.Bool));
             Assert.False(_notification.HasForbiddenNotification(single, x => x.String));
 
+            _notification.Clear();
+            _notification.AddError<SingleValues>(x => x.Bool, message);
+            Assert.False(_notification.HasForbiddenNotification(single, x => x.Bool));
+
             single.Notifications.Clear();
             single.Notifications.AddForbidden<SingleValues>(x => x.Bool, message);
             Assert.True(single.HasForbiddenNotification(x => x.Bool));
@@ -251,6 +255,10 @@ namespace BitHelp.Core.Validation.Test.ExtendsTest
             _notification.AddEmpty<SingleValues>(x => x.Bool, message);
             Assert.True(_notification.HasEmptyNotification(single, x => x.Bool));
             Assert.False(_notification.HasEmptyNotification(single, x => x.String));
+
+            _notification.Clear();
+            _notification.AddError<SingleValues>(x => x.Bool, message);
+            Assert.False(_notification.HasEmptyNotification(single, x => x.Bool));
 
             single.Notifications.Clear();
             single.Notifications.AddEmpty<SingleValues>(x => x.Bool, message);

@@ -38,6 +38,16 @@ namespace BitHelp.Core.Validation.Test.ValidationMessageTest
         }
 
         [Fact]
+        public void Check_unknown_type_has_no_code_and_is_not_error()
+        {
+            ValidationType unknown = (ValidationType)99;
+            ValidationMessage value = new("Message", unknown);
+
+            Assert.Equal(ValidationCode.None, value.Code);
+            Assert.False(value.IsTypeError());
+        }
+
+        [Fact]
         public void Check_code_follows_type_change()
         {
             ValidationMessage value = new("Message", ValidationType.Error);
