@@ -1,5 +1,15 @@
 # BitHelp.Core.Validation
 
+## Release 1.1.0
+
+- feat: Add ValidationCode and ValidationMessage.Code, derived from ValidationType
+- feat: Add ValidationType Unauthenticated, Forbidden and Empty
+- feat: Add AddUnauthenticated, AddForbidden and AddEmpty to ValidationNotification
+- feat: Add HasUnauthenticatedNotification, HasForbiddenNotification and HasEmptyNotification
+- feat: Add AddUnauthenticatedNotification, AddForbiddenNotification and AddEmptyNotification
+- feat: Add InheritItemNotifications and InheritItemsNotifications
+- fix: Text fixes
+
 ## Release 1.0.0
 
 - fix: Text fixes
