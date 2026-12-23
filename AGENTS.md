@@ -34,7 +34,7 @@ dotnet test --no-build --verbosity normal
 
 - Library code (`src/`) must stay compatible with C# 7.3, the default for `netstandard2.0`. No target-typed `new()`. Tests use modern C#.
 - CI (`.github/workflows/`) uses .NET SDK 7.0.x. The local machine has SDK 10, which also builds and tests this repo.
-- The "Integration Tests" workflow only runs the unit tests. No external services are required. The suite runs in under a second.
+- The "Integration Tests" workflow runs the unit tests and then uploads coverage to Codecov and runs the SonarCloud analysis. These steps need the `CODECOV_TOKEN` and `SONAR_TOKEN` repository secrets. The suite itself runs in under a second.
 - Line endings: working-tree files are CRLF (`.editorconfig` requires CRLF, UTF-8 with BOM). The index stores LF. Keep CRLF when editing files.
 - Versioning is manual. Bump `<Version>` in `src/BitHelp.Core.Validation.csproj`, then add a section to `RELEASES.md` and update the "Latest releases" section in `README.md`.
 - Publishing is manual. Run the "Build & Publish packages" workflow with `workflow_dispatch`. Pushing to `master` does not publish.
