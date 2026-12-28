@@ -1,5 +1,10 @@
 # BitHelp.Core.Validation
 
+## Release 1.1.1
+
+- feat: Increase in test coverage
+- fix: Publish workflow, using NuGet trusted publishing and pinned action versions
+
 ## Release 1.1.0
 
 - feat: Add ValidationCode and ValidationMessage.Code, derived from ValidationType
