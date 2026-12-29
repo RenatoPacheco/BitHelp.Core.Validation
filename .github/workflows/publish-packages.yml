@@ -16,10 +16,10 @@ jobs:
 
     steps:
     - name: Checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v5
 
     - name: Setup .NET
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v5
       with:
         dotnet-version: |
           7.0.x
@@ -35,7 +35,17 @@ jobs:
       run: dotnet test -c Release --no-build --verbosity normal
 
     - name: Pack
-      run: dotnet pack -c Release --no-build -o ./artifacts
+      run: dotnet pack src -c Release --no-build -o ./artifacts
+
+    - name: Debug Workflow
+      run: |
+        echo "Workflow: $GITHUB_WORKFLOW"
+        echo "Workflow Ref: $GITHUB_WORKFLOW_REF"
+        echo "Repository: $GITHUB_REPOSITORY"
+        echo "Repository ID: $GITHUB_REPOSITORY_ID"
+        echo "Owner ID: $GITHUB_REPOSITORY_OWNER_ID"
+        echo "Branch: $GITHUB_REF"
+        echo "Commit: $GITHUB_SHA"
 
     - name: NuGet Login
       uses: NuGet/login@ebc737b6fc418a6ca0073cf116ec8dc156d8b81e # v1
@@ -44,8 +54,12 @@ jobs:
         user: ${{ secrets.NUGET_USER }}
 
     - name: Publish NuGet Package
-      run: >
-        dotnet nuget push "./artifacts/*.nupkg"
-        --api-key "${{ steps.login.outputs.NUGET_API_KEY }}"
-        --source https://api.nuget.org/v3/index.json
-        --skip-duplicate
+      run: |
+        dotnet nuget push "./artifacts/*.nupkg" \
+          --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" \
+          --source https://api.nuget.org/v3/index.json \
+          --skip-duplicate
+        dotnet nuget push "./artifacts/*.snupkg" \
+          --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" \
+          --source https://api.nuget.org/v3/index.json \
+          --skip-duplicate
