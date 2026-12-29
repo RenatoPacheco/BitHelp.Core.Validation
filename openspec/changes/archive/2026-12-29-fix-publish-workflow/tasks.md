@@ -11,7 +11,7 @@
 ## 2. Verification
 
 - [x] 2.1 Run `dotnet pack src -c Release -o <temp dir>` locally and confirm one `.nupkg` and one `.snupkg` are produced.
-- [ ] 2.2 Run the "Build & Publish packages" workflow after bumping the version and confirm both packages appear on nuget.org and the Node 20 warning is gone.
+- [ ] 2.2 Run the "Build & Publish packages" workflow after bumping the version (1.1.2) and confirm both packages appear on nuget.org and the Node 20 warning is gone.
 
 ## 3. Manual cleanup (outside the repo)
 
