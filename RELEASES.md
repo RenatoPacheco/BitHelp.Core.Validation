@@ -1,5 +1,10 @@
 # BitHelp.Core.Validation
 
+## Release 1.1.2
+
+- fix: Publish symbols package (.snupkg) together with the NuGet package
+- fix: Publish workflow packs only the library and uses actions/checkout and actions/setup-dotnet v5
+
 ## Release 1.1.1
 
 - feat: Increase in test coverage
